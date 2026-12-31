@@ -1,0 +1,566 @@
+/* ═══════════════════════════════════════════════════════════════
+   hologram.css — Full Portfolio Hologram Effect
+   Scan lines · Neon glow · Glitch intro · Grid overlay · CRT
+   Applied on top of existing styles — no conflicts.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. ROOT TOKENS: shift palette to hologram cyan ── */
+:root {
+  --holo-c:      #00e5ff;      /* primary hologram cyan       */
+  --holo-c2:     #00b4d8;      /* secondary cyan              */
+  --holo-purple: #7b2fff;      /* hologram purple             */
+  --holo-green:  #00ff88;      /* matrix green accent         */
+  --holo-gold:   #ffd60a;      /* warning/highlight gold      */
+  --holo-glow:   rgba(0,229,255,.18);
+  --holo-glow2:  rgba(0,229,255,.06);
+  --scan-h:      2px;          /* scan line height            */
+  --scan-gap:    4px;          /* gap between scan lines      */
+  --flicker-dur: 0.08s;        /* flicker speed               */
+}
+
+/* ── 2. PAGE-WIDE HOLOGRAM SCAN LINES ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent calc(var(--scan-gap) - 1px),
+    rgba(0, 229, 255, 0.025) calc(var(--scan-gap) - 1px),
+    rgba(0, 229, 255, 0.025) var(--scan-gap)
+  );
+  animation: scan-drift 12s linear infinite;
+}
+@keyframes scan-drift {
+  from { background-position: 0 0 }
+  to   { background-position: 0 100px }
+}
+
+/* ── 3. HORIZONTAL SWEEP LINE (CRT beam) ── */
+body::after {
+  content: '';
+  position: fixed;
+  left: 0; right: 0;
+  height: 3px;
+  z-index: 998;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,229,255,.0) 20%,
+    rgba(0,229,255,.35) 50%,
+    rgba(0,229,255,.0) 80%,
+    transparent 100%
+  );
+  animation: crt-sweep 6s linear infinite;
+  opacity: .6;
+}
+@keyframes crt-sweep {
+  from { top: -4px }
+  to   { top: 100vh }
+}
+
+/* ── 4. HOLOGRAM GRID OVERLAY ── */
+.holo-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 997;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,229,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%);
+}
+
+/* ── 5. PAGE FLICKER ON LOAD ── */
+.holo-flicker {
+  animation: holo-flicker-in 1.8s ease-out forwards;
+}
+@keyframes holo-flicker-in {
+  0%   { opacity: 0 }
+  5%   { opacity: .7 }
+  10%  { opacity: .2 }
+  15%  { opacity: .9 }
+  20%  { opacity: .3 }
+  25%  { opacity: 1 }
+  30%  { opacity: .6 }
+  35%  { opacity: 1 }
+  100% { opacity: 1 }
+}
+
+/* ── 6. NAV — hologram style ── */
+.nav {
+  border-bottom-color: rgba(0,229,255,.2) !important;
+}
+.nav.scrolled {
+  background: rgba(0,8,20,.88) !important;
+  box-shadow: 0 1px 0 rgba(0,229,255,.15),
+              0 0 30px rgba(0,229,255,.05) !important;
+}
+.logo-mark {
+  background: linear-gradient(135deg, var(--holo-c), var(--holo-purple)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 0 8px rgba(0,229,255,.5));
+}
+.nav-hire {
+  background: linear-gradient(135deg, var(--holo-c), var(--holo-c2)) !important;
+  color: #000 !important;
+  box-shadow: 0 0 18px rgba(0,229,255,.4), 0 0 36px rgba(0,229,255,.12) !important;
+}
+.nav-links a:hover,
+.nav-links a[aria-current] {
+  color: var(--holo-c) !important;
+  text-shadow: 0 0 12px rgba(0,229,255,.6);
+}
+
+/* ── 7. HERO SECTION ── */
+.hero {
+  background: radial-gradient(ellipse at 65% 50%,
+    rgba(0,229,255,.07) 0%,
+    rgba(123,47,255,.05) 40%,
+    transparent 70%) !important;
+}
+.hero-blob.blob-1 {
+  background: radial-gradient(circle, rgba(0,229,255,.14) 0%, transparent 70%) !important;
+}
+.hero-blob.blob-2 {
+  background: radial-gradient(circle, rgba(123,47,255,.1) 0%, transparent 70%) !important;
+}
+.hero-blob.blob-3 {
+  background: radial-gradient(circle, rgba(0,229,255,.06) 0%, transparent 70%) !important;
+}
+.status-dot {
+  background: var(--holo-green) !important;
+  box-shadow: 0 0 10px var(--holo-green) !important;
+}
+.hero-status { color: var(--holo-green) !important; }
+
+/* Hero heading hologram glow */
+.h1-line-2 {
+  color: #e0f7ff !important;
+  text-shadow: 0 0 40px rgba(0,229,255,.3), 0 0 80px rgba(0,229,255,.1);
+}
+.h1-line-3 {
+  background: linear-gradient(135deg, var(--holo-c) 0%, var(--holo-purple) 60%, var(--holo-c) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 0 16px rgba(0,229,255,.5));
+  animation: holo-text-pulse 4s ease-in-out infinite;
+}
+@keyframes holo-text-pulse {
+  0%,100% { filter: drop-shadow(0 0 12px rgba(0,229,255,.4)) }
+  50%     { filter: drop-shadow(0 0 28px rgba(0,229,255,.7)) drop-shadow(0 0 50px rgba(123,47,255,.3)) }
+}
+.role-tag { color: var(--holo-c) !important; opacity: .8 }
+.role-sep  { color: rgba(0,229,255,.3) !important }
+
+/* Primary button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--holo-c), var(--holo-c2)) !important;
+  color: #000 !important;
+  box-shadow: 0 0 24px rgba(0,229,255,.35), 0 0 50px rgba(0,229,255,.12) !important;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 40px rgba(0,229,255,.6), 0 0 80px rgba(0,229,255,.2) !important;
+  transform: translateY(-2px) !important;
+}
+.btn-ghost {
+  border-color: rgba(0,229,255,.35) !important;
+  color: var(--holo-c) !important;
+}
+.btn-ghost:hover {
+  border-color: var(--holo-c) !important;
+  box-shadow: 0 0 16px rgba(0,229,255,.2) !important;
+}
+.social-link {
+  border-color: rgba(0,229,255,.2) !important;
+  color: rgba(0,229,255,.6) !important;
+}
+.social-link:hover {
+  border-color: var(--holo-c) !important;
+  color: var(--holo-c) !important;
+  box-shadow: 0 0 14px rgba(0,229,255,.3) !important;
+}
+
+/* ── 8. PHOTO FRAME — Hologram projection ── */
+.photo-frame {
+  border-color: rgba(0,229,255,.3) !important;
+  box-shadow:
+    0 0 0 1px rgba(0,229,255,.1),
+    0 0 30px rgba(0,229,255,.15),
+    0 0 80px rgba(0,229,255,.06),
+    0 24px 60px rgba(0,0,0,.55) !important;
+  position: relative;
+}
+
+/* Hologram corner brackets */
+.photo-frame::before,
+.photo-frame::after {
+  content: '' !important;
+  position: absolute !important;
+  width: 20px !important; height: 20px !important;
+  pointer-events: none !important; z-index: 10 !important;
+  border-color: var(--holo-c) !important;
+  border-style: solid !important;
+}
+.photo-frame::before {
+  top: -1px; left: -1px;
+  border-width: 2px 0 0 2px !important;
+  border-radius: 4px 0 0 0 !important;
+}
+.photo-frame::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 2px 2px 0 !important;
+  border-radius: 0 0 4px 0 !important;
+}
+
+/* Scan sweep over photo */
+.photo-inner::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important; right: 0 !important;
+  height: 60px !important; z-index: 5 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,229,255,.12),
+    transparent
+  ) !important;
+  animation: photo-scan 4s linear infinite !important;
+}
+@keyframes photo-scan {
+  from { top: -60px }
+  to   { top: 100% }
+}
+
+/* Photo card at bottom */
+.photo-card {
+  background: rgba(0,8,20,.9) !important;
+  border-top-color: rgba(0,229,255,.2) !important;
+}
+.photo-card-left span {
+  color: var(--holo-c) !important;
+  text-shadow: 0 0 8px rgba(0,229,255,.5);
+}
+.photo-card-badge {
+  background: rgba(0,229,255,.12) !important;
+  border-color: rgba(0,229,255,.35) !important;
+  color: var(--holo-c) !important;
+  box-shadow: 0 0 10px rgba(0,229,255,.2) !important;
+}
+
+/* ── 9. MARQUEE ── */
+.marquee {
+  background: rgba(0,8,20,.8) !important;
+  border-color: rgba(0,229,255,.12) !important;
+}
+.marquee-track span { color: rgba(0,229,255,.35) !important }
+.marquee-track .dot { color: var(--holo-c) !important; opacity: .5 !important }
+
+/* ── 10. SECTION LABEL ── */
+.section-label {
+  color: var(--holo-c) !important;
+  border-color: rgba(0,229,255,.3) !important;
+  background: rgba(0,229,255,.07) !important;
+  text-shadow: 0 0 10px rgba(0,229,255,.4);
+}
+.section-title em {
+  color: var(--holo-c) !important;
+  text-shadow: 0 0 20px rgba(0,229,255,.3);
+}
+
+/* ── 11. ABOUT SECTION ── */
+.about-photo {
+  border-color: rgba(0,229,255,.25) !important;
+  box-shadow: 0 0 40px rgba(0,229,255,.1) !important;
+}
+.about-photo-glow {
+  background: linear-gradient(135deg, rgba(0,229,255,.12), transparent 50%, rgba(123,47,255,.1)) !important;
+}
+.about-stats {
+  background: rgba(0,229,255,.03) !important;
+  border-color: rgba(0,229,255,.12) !important;
+}
+.stat-n {
+  color: var(--holo-c) !important;
+  text-shadow: 0 0 16px rgba(0,229,255,.4);
+}
+.ah-item {
+  border-color: rgba(0,229,255,.12) !important;
+  background: rgba(0,229,255,.03) !important;
+}
+.ah-item:hover {
+  border-color: rgba(0,229,255,.35) !important;
+  background: rgba(0,229,255,.07) !important;
+  box-shadow: 0 0 20px rgba(0,229,255,.08) !important;
+}
+.ah-icon {
+  background: rgba(0,229,255,.1) !important;
+  border-color: rgba(0,229,255,.25) !important;
+  color: var(--holo-c) !important;
+  box-shadow: 0 0 10px rgba(0,229,255,.15) !important;
+}
+
+/* ── 12. SKILL CARDS ── */
+.skill-card {
+  background: rgba(0,4,14,.9) !important;
+  position: relative;
+  overflow: hidden;
+}
+.skill-card::before {
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%),
+    rgba(0,229,255,.12), transparent 55%) !important;
+}
+/* horizontal scan on each card */
+.skill-card::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important; right: 0 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,.4), transparent) !important;
+  animation: card-scan 3s linear infinite !important;
+  pointer-events: none !important; z-index: 2 !important;
+  opacity: 0 !important;
+  transition: opacity .2s !important;
+}
+.skill-card:hover::after { opacity: 1 !important }
+@keyframes card-scan {
+  from { top: 0 } to { top: 100% }
+}
+.sc-icon {
+  background: rgba(0,229,255,.1) !important;
+  border-color: rgba(0,229,255,.25) !important;
+  color: var(--holo-c) !important;
+  box-shadow: 0 0 12px rgba(0,229,255,.18) !important;
+}
+.sc-tags span {
+  background: rgba(0,229,255,.05) !important;
+  border-color: rgba(0,229,255,.15) !important;
+  color: rgba(0,229,255,.7) !important;
+}
+.skill-card h3 { color: #d0f4ff !important }
+.skills-grid { background: rgba(0,229,255,.08) !important; border-color: rgba(0,229,255,.1) !important }
+
+/* ── 13. EXPERIENCE ── */
+.exp-body {
+  border-color: rgba(0,229,255,.18) !important;
+  background: rgba(0,4,14,.8) !important;
+  box-shadow: 0 0 30px rgba(0,229,255,.05) !important;
+}
+.exp-company { color: var(--holo-c) !important; text-shadow: 0 0 8px rgba(0,229,255,.4) }
+.exp-badge {
+  background: rgba(0,229,255,.08) !important;
+  border-color: rgba(0,229,255,.25) !important;
+  color: var(--holo-c) !important;
+}
+.exp-stack span {
+  background: rgba(0,229,255,.06) !important;
+  border-color: rgba(0,229,255,.2) !important;
+  color: rgba(0,229,255,.8) !important;
+}
+.exp-bullets li::before { background: var(--holo-c) !important }
+
+/* ── 14. PROJECT CARDS ── */
+.projects-grid {
+  background: rgba(0,229,255,.07) !important;
+  border-color: rgba(0,229,255,.1) !important;
+}
+.proj-card {
+  background: rgba(0,4,14,.9) !important;
+  border-color: rgba(0,229,255,.06) !important;
+}
+.proj-card::before {
+  background: radial-gradient(circle at var(--mx,50%) var(--my,0%),
+    rgba(0,229,255,.1), transparent 55%) !important;
+}
+.proj-card:hover {
+  border-color: rgba(0,229,255,.3) !important;
+  box-shadow: 0 0 30px rgba(0,229,255,.12), 0 8px 40px rgba(0,0,0,.4) !important;
+  transform: translateY(-3px) !important;
+}
+.proj-featured {
+  background: linear-gradient(135deg, rgba(0,229,255,.07), rgba(0,4,14,.95)) !important;
+}
+.pc-num { color: rgba(0,229,255,.12) !important }
+.pc-tags span {
+  background: rgba(0,229,255,.07) !important;
+  border-color: rgba(0,229,255,.2) !important;
+  color: var(--holo-c) !important;
+}
+.pc-icon {
+  background: rgba(0,229,255,.08) !important;
+  border-color: rgba(0,229,255,.2) !important;
+  color: var(--holo-c) !important;
+}
+.pc-link { color: var(--holo-c) !important }
+.proj-card h3 { color: #d0f4ff !important }
+
+/* ── 15. EDUCATION ── */
+.edu-timeline { border-color: rgba(0,229,255,.12) !important }
+.edu-item {
+  background: rgba(0,4,14,.9) !important;
+  border-color: rgba(0,229,255,.1) !important;
+}
+.edu-item:hover { background: rgba(0,229,255,.04) !important }
+.edu-year { color: var(--holo-c) !important }
+.edu-score { color: var(--holo-c) !important; text-shadow: 0 0 16px rgba(0,229,255,.4) }
+.edu-score.gold { color: var(--holo-gold) !important; text-shadow: 0 0 16px rgba(255,214,10,.4) }
+.edu-item h3 { color: #d0f4ff !important }
+
+/* ── 16. CERTIFICATIONS ── */
+.cert-item {
+  border-color: rgba(0,229,255,.12) !important;
+  background: rgba(0,4,14,.8) !important;
+}
+.cert-item:hover {
+  border-color: rgba(0,229,255,.35) !important;
+  box-shadow: 0 0 20px rgba(0,229,255,.1) !important;
+}
+.cert-ico {
+  background: rgba(0,229,255,.1) !important;
+  border-color: rgba(0,229,255,.25) !important;
+  color: var(--holo-c) !important;
+}
+.cert-item strong { color: #d0f4ff !important }
+
+/* ── 17. CONTACT ── */
+.contact-link {
+  border-color: rgba(0,229,255,.12) !important;
+  background: rgba(0,4,14,.8) !important;
+}
+.contact-link:hover {
+  border-color: rgba(0,229,255,.35) !important;
+  background: rgba(0,229,255,.05) !important;
+}
+.cl-icon {
+  background: rgba(0,229,255,.1) !important;
+  border-color: rgba(0,229,255,.25) !important;
+  color: var(--holo-c) !important;
+}
+.contact-link:hover .cl-arrow { color: var(--holo-c) !important }
+.contact-photo {
+  border-color: rgba(0,229,255,.2) !important;
+  box-shadow: 0 0 40px rgba(0,229,255,.1) !important;
+}
+.contact-cv-btn {
+  border-color: rgba(0,229,255,.3) !important;
+  color: var(--holo-c) !important;
+}
+.contact-cv-btn:hover { background: rgba(0,229,255,.1) !important }
+
+/* ── 18. FOOTER ── */
+.footer { border-top-color: rgba(0,229,255,.12) !important }
+.footer-logo {
+  background: linear-gradient(135deg, var(--holo-c), var(--holo-purple)) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  filter: drop-shadow(0 0 8px rgba(0,229,255,.4));
+}
+.footer-soc a:hover { border-color: var(--holo-c) !important; color: var(--holo-c) !important }
+
+/* ── 19. SCROLL REVEAL — hologram materialize ── */
+.reveal {
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+  filter: blur(4px) brightness(2) !important;
+  transition:
+    opacity .6s ease,
+    transform .6s ease,
+    filter .6s ease !important;
+}
+.reveal.visible {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* ── 20. HERO INTRO ANIMATIONS ── */
+/* Each hero element materializes with a hologram flicker */
+.hero-status   { animation: holo-materialize .8s ease  .2s both }
+.h1-line-1     { animation: holo-materialize .7s ease  .4s both }
+.h1-line-2     { animation: holo-materialize .8s ease  .6s both }
+.h1-line-3     { animation: holo-materialize .9s ease  .8s both }
+.hero-roles    { animation: holo-materialize .7s ease 1.0s both }
+.hero-bio      { animation: holo-materialize .7s ease 1.2s both }
+.hero-actions  { animation: holo-materialize .7s ease 1.4s both }
+.hero-socials  { animation: holo-materialize .7s ease 1.6s both }
+.hero-visual   { animation: holo-appear      1.2s ease  .5s both }
+
+@keyframes holo-materialize {
+  0%  {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px) brightness(3) saturate(3);
+    text-shadow: 0 0 30px var(--holo-c);
+  }
+  40% {
+    opacity: .7;
+    filter: blur(1px) brightness(1.5);
+  }
+  55% { opacity: .4; filter: blur(2px) }
+  70% { opacity: 1;  filter: blur(0px) }
+  85% { opacity: .85 }
+  100%{
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes holo-appear {
+  0%  {
+    opacity: 0;
+    transform: scale(.94) translateY(10px);
+    filter: blur(8px) brightness(3) saturate(2) hue-rotate(20deg);
+  }
+  30% { opacity: .6; filter: blur(2px) brightness(1.4) }
+  60% { opacity: .8; filter: blur(1px) }
+  100%{
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ── 21. SECTION alt backgrounds ── */
+.section-alt { background: rgba(0,4,14,.95) !important }
+.section      { border-bottom-color: rgba(0,229,255,.08) !important }
+
+/* ── 22. SCROLLBAR hologram ── */
+::-webkit-scrollbar-thumb { background: var(--holo-c) !important }
+::selection { background: var(--holo-c) !important; color: #000 !important }
+
+/* ── 23. FOCUS STATES ── */
+a:focus-visible,
+button:focus-visible { outline-color: var(--holo-c) !important }
+
+/* ── 24. REDUCED MOTION — keep colors, remove animations ── */
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after,
+  .photo-inner::after,
+  .skill-card::after,
+  .holo-grid { animation: none !important }
+
+  .hero-status,
+  .h1-line-1,.h1-line-2,.h1-line-3,
+  .hero-roles,.hero-bio,.hero-actions,
+  .hero-socials,.hero-visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .h1-line-3 { animation: none !important; filter: none !important }
+}
+
+/* ── 25. MOBILE: lighter scan lines (perf) ── */
+@media (max-width: 768px) {
+  body::before { background-size: 100% 6px; opacity: .5 }
+  body::after  { display: none }
+  .holo-grid   { display: none }
+}
